@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pirona Cut | Tienda de Barbería Premium</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&family=Playball&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Stylesheet (no subdirectories) -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="logo">
+                <span class="logo-pirona">Pirona</span><span class="logo-cut-badge">.cut</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#catalogo" class="nav-link">Productos</a>
+                <a href="#comunidad" class="nav-link">Galería</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="admin-mode-indicator" class="admin-badge hidden" onclick="openAdminPanel()">
+                    <i class="fa-solid fa-user-gear"></i> Modo Admin
+                </button>
+                <div class="cart-icon-wrapper" onclick="toggleCart()">
+                    <i class="fa-solid fa-shopping-bag cart-btn-icon"></i>
+                    <span id="cart-badge" class="cart-badge">0</span>
+                </div>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="mobile-menu">
+        <button class="close-mobile-menu" onclick="toggleMobileMenu()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <a href="#catalogo" onclick="toggleMobileMenu()">Productos</a>
+        <a href="#comunidad" onclick="toggleMobileMenu()">Galería</a>
+        <a href="#contacto" onclick="toggleMobileMenu()">Contacto</a>
+        <button id="mobile-admin-btn" class="admin-badge hidden" onclick="toggleMobileMenu(); openAdminPanel();">
+            <i class="fa-solid fa-user-gear"></i> Modo Admin
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-container container">
+            <div class="hero-content">
+                <h2 class="hero-subtitle" id="display-hero-subtitle">Cuidado & Estilo Masculino</h2>
+                <h1 class="hero-title" id="display-hero-title">PIRONA.CUT</h1>
+                <p class="hero-text" id="display-hero-desc">Lleva el estilo de la barbería a tu casa. Productos premium para el cuidado de tu cabello y barba con asesoramiento personalizado y envío directo a tu WhatsApp.</p>
+                <div class="hero-buttons">
+                    <a href="#catalogo" class="btn btn-primary">Ver Catálogo</a>
+                    <a href="#" target="_blank" class="btn btn-secondary" id="display-hero-booking-btn">Reservar Cita</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="pirona.jpeg" alt="Pirona Cut Logo" class="hero-logo-img" onerror="this.style.display='none'">
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Features -->
+    <section class="features">
+        <div class="feature-card">
+            <i class="fa-solid fa-shield-halved feature-icon"></i>
+            <h3>Productos Originales</h3>
+            <p>Trabajamos solo con marcas reconocidas para garantizar la salud de tu piel y cabello.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-truck-fast feature-icon"></i>
+            <h3>Pedidos por WhatsApp</h3>
+            <p>Atención directa y rápida. Haces tu pedido en la web y coordinas la entrega de inmediato.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-award feature-icon"></i>
+            <h3>Calidad Premium</h3>
+            <p>Ceras, aceites y bálsamos seleccionados por nuestros barberos profesionales.</p>
+        </div>
+    </section>
+
+    <!-- Main Store / Catalog Section -->
+    <main id="catalogo" class="catalog-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nuestros Productos</h2>
+                <div class="gold-line"></div>
+                <p class="section-subtitle">Explora nuestra colección selectiva de productos para caballeros.</p>
+            </div>
+
+            <!-- Search and Filter Bar -->
+            <div class="search-filter-container">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Buscar cera, aceite, pomada...">
+                </div>
+                <div class="category-filters" id="category-filters">
+                    <button class="filter-btn active" data-category="all">Todos</button>
+                    <button class="filter-btn" data-category="Cabello">Cabello</button>
+                    <button class="filter-btn" data-category="Barba">Barba</button>
+                    <button class="filter-btn" data-category="Afeitado">Afeitado</button>
+                    <button class="filter-btn" data-category="Combos">Combos</button>
+                </div>
+            </div>
+
+            <!-- Admin Controls for Products (only visible to admin) -->
+            <div id="admin-actions-bar" class="admin-actions-bar hidden">
+                <h3><i class="fa-solid fa-toolbox"></i> Herramientas de Administrador</h3>
+                <div class="admin-buttons-group">
+                    <button class="btn btn-admin-add" onclick="openAddProductModal()">
+                        <i class="fa-solid fa-plus"></i> Agregar Producto
+                    </button>
+                    <button class="btn btn-admin-add" onclick="openAddPostModal()">
+                        <i class="fa-solid fa-share-nodes"></i> Agregar Publicación Redes
+                    </button>
+                    <button class="btn btn-admin-add" style="background: linear-gradient(135deg, #aa841c 0%, #d4af37 100%);" onclick="openSettingsModal()">
+                        <i class="fa-solid fa-gears"></i> Editar Info de Página
+                    </button>
+                    <button class="btn btn-admin-backup" onclick="exportStoreData()">
+                        <i class="fa-solid fa-download"></i> Guardar Copia (JSON)
+                    </button>
+                    <button class="btn btn-admin-backup" onclick="document.getElementById('import-file-input').click()">
+                        <i class="fa-solid fa-upload"></i> Cargar Copia
+                    </button>
+                    <input type="file" id="import-file-input" class="hidden" accept=".json" onchange="importStoreData(event)">
+                    <button class="btn btn-admin-danger" onclick="resetStoreToDefault()">
+                        <i class="fa-solid fa-arrow-rotate-left"></i> Restablecer Tienda
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="products-grid">
+                <!-- Dynamically populated via JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Social Media Embeds Section -->
+    <section id="comunidad" class="social-gallery-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Pirona en Redes</h2>
+                <div class="gold-line"></div>
+                <p class="section-subtitle">Sigue nuestros trabajos, tutoriales y consejos en Instagram, TikTok, YouTube y Facebook.</p>
+            </div>
+
+            <!-- Social Media Platform Filters (Tabs) -->
+            <div class="social-filters" style="display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; overflow-x: auto; padding-bottom: 5px;">
+                <button class="filter-btn social-filter-btn active" data-platform="all">Todos</button>
+                <button class="filter-btn social-filter-btn" data-platform="youtube"><i class="fa-brands fa-youtube" style="color:#ff0000; margin-right: 5px;"></i> YouTube</button>
+                <button class="filter-btn social-filter-btn" data-platform="instagram"><i class="fa-brands fa-instagram" style="color:#e6683c; margin-right: 5px;"></i> Instagram</button>
+                <button class="filter-btn social-filter-btn" data-platform="tiktok"><i class="fa-brands fa-tiktok" style="color:#ffffff; margin-right: 5px;"></i> TikTok</button>
+                <button class="filter-btn social-filter-btn" data-platform="facebook"><i class="fa-brands fa-facebook" style="color:#1877f2; margin-right: 5px;"></i> Facebook</button>
+            </div>
+            
+            <div class="social-grid" id="social-grid">
+                <!-- Dynamically populated via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location Section -->
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <div class="contact-card">
+                <div class="contact-info">
+                    <h2>Visítanos o Escríbenos</h2>
+                    <div class="gold-line-left"></div>
+                    <p class="contact-desc">¿Tienes dudas sobre qué producto es mejor para ti? Envíanos un mensaje o visítanos en nuestro local.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <h4>Dirección</h4>
+                                <p id="display-contact-address">Calle 3 con Carrera 30 local 30-16</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <h4>Teléfono / WhatsApp</h4>
+                                <p id="display-contact-phone">+57 310 684 5432</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-clock"></i>
+                            <div>
+                                <h4>Horario de Atención</h4>
+                                <p id="display-contact-hours" style="white-space: pre-line;">Lunes a Sábado: 8:30 AM - 1:00 PM y 2:30 PM - 8:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#" target="_blank" id="display-social-ig"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" target="_blank" id="display-social-tk"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" target="_blank" id="display-social-yt"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" target="_blank" id="display-social-fb"><i class="fa-brands fa-facebook"></i></a>
+                    </div>
+                </div>
+                <div class="contact-map-placeholder">
+                    <!-- Simple map placeholder, elegant styling -->
+                    <div class="map-box">
+                        <i class="fa-solid fa-scissors map-icon"></i>
+                        <h3 id="display-map-label">PIRONA.CUT</h3>
+                        <p id="display-map-desc">El templo del corte premium</p>
+                        <a href="https://maps.google.com" target="_blank" id="display-map-link" class="btn btn-primary btn-sm">Cómo Llegar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <p>&copy; 2026 Pirona Cut. Todos los derechos reservados. Creado para caballeros distinguidos.</p>
+            <div class="footer-buttons">
+                <!-- Secret/Discrete access for owner -->
+                <button id="admin-login-btn" class="btn-footer-link" onclick="openLoginModal()">
+                    <i class="fa-solid fa-lock"></i> Acceso Dueño
+                </button>
+                <button id="admin-logout-btn" class="btn-footer-link hidden" onclick="logoutAdmin()">
+                    <i class="fa-solid fa-lock-open"></i> Cerrar Sesión Admin
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SHOPPING CART SLIDE OUT DRAWER -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-drawer-header">
+            <h3><i class="fa-solid fa-shopping-bag"></i> Tu Carrito</h3>
+            <button class="close-cart-btn" onclick="toggleCart()">&times;</button>
+        </div>
+        
+        <div class="cart-items-container" id="cart-items">
+            <!-- Dynamically populated via JavaScript -->
+            <div class="empty-cart-message">
+                <i class="fa-solid fa-box-open"></i>
+                <p>Tu carrito está vacío</p>
+                <a href="#catalogo" class="btn btn-primary btn-sm" onclick="toggleCart()">Explorar Tienda</a>
+            </div>
+        </div>
+
+        <div class="cart-drawer-footer">
+            <div class="cart-summary-line">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">$0 COP</span>
+            </div>
+            <div class="cart-summary-line">
+                <span>Envío:</span>
+                <span class="gold-text">A convenir</span>
+            </div>
+            <div class="cart-summary-total">
+                <span>Total:</span>
+                <span id="cart-total">$0 COP</span>
+            </div>
+            
+            <button class="btn btn-whatsapp-checkout" id="whatsapp-checkout-btn" onclick="checkoutWhatsApp()">
+                <i class="fa-brands fa-whatsapp"></i> Enviar Pedido por WhatsApp
+            </button>
+        </div>
+    </div>
+    <!-- Cart Overlay Backdrop -->
+    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+
+    <!-- ==================== MODALES DEL ADMINISTRADOR ==================== -->
+
+    <!-- Modal 1: Login de Administrador -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('login-modal')">&times;</span>
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-shield-halved gold-text"></i> Acceso Administrador</h2>
+                <p>Ingresa la contraseña del dueño para gestionar la tienda</p>
+            </div>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="admin-password">Contraseña</label>
+                    <input type="password" id="admin-password" required placeholder="Ingresa la contraseña...">
+                    <span id="login-error-msg" class="error-text hidden">Contraseña incorrecta. Inténtalo de nuevo.</span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Iniciar Sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Agregar/Editar Producto -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content modal-content-lg">
+            <span class="close-modal" onclick="closeModal('product-modal')">&times;</span>
+            <div class="modal-header">
+                <h2 id="product-modal-title">Agregar Nuevo Producto</h2>
+                <p>Rellena los campos para actualizar el catálogo de la tienda</p>
+            </div>
+            <form id="product-form" onsubmit="handleProductSubmit(event)">
+                <input type="hidden" id="edit-product-id">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="product-name">Nombre del Producto *</label>
+                        <input type="text" id="product-name" required placeholder="Ej: Cera Mate Pirona">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-price">Precio en Pesos Colombianos (COP) *</label>
+                        <input type="number" id="product-price" required placeholder="Ej: 45000">
+                        <small class="form-hint">Ingresa solo números. Ej: 45000 equivale a $45.000 COP</small>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="product-category">Categoría *</label>
+                        <select id="product-category" required>
+                            <option value="Cabello">Cabello</option>
+                            <option value="Barba">Barba</option>
+                            <option value="Afeitado">Afeitado</option>
+                            <option value="Combos">Combos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-status">Estado *</label>
+                        <select id="product-status" required>
+                            <option value="available">Disponible</option>
+                            <option value="out-of-stock">Agotado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-desc">Descripción *</label>
+                    <textarea id="product-desc" rows="3" required placeholder="Describe las características y beneficios del producto..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Imagen del Producto *</label>
+                    <div class="image-source-options">
+                        <button type="button" class="btn-tab active" id="tab-file" onclick="switchImageTab('file')">Subir Archivo Local</button>
+                        <button type="button" class="btn-tab" id="tab-url" onclick="switchImageTab('url')">Pegar Enlace de Internet</button>
+                    </div>
+                    
+                    <!-- File upload input container -->
+                    <div id="image-file-container" class="image-input-container">
+                        <div class="file-drop-area">
+                            <i class="fa-solid fa-cloud-arrow-up file-icon"></i>
+                            <span class="file-msg">Arrastra aquí tu foto o haz clic para buscar</span>
+                            <input class="file-input" type="file" id="product-file-image" accept="image/*" onchange="previewLocalImage(event)">
+                        </div>
+                    </div>
+                    
+                    <!-- URL input container -->
+                    <div id="image-url-container" class="image-input-container hidden">
+                        <input type="url" id="product-url-image" placeholder="https://ejemplo.com/imagen.jpg" oninput="previewUrlImage()">
+                    </div>
+
+                    <!-- Live Image Preview -->
+                    <div class="image-preview-wrapper">
+                        <span>Previsualización de la Imagen:</span>
+                        <div class="img-preview-box">
+                            <img id="product-image-preview" src="https://placehold.co/300x300/1a1a1e/d4af37?text=Sin+Imagen" alt="Vista previa">
+                        </div>
+                        <input type="hidden" id="product-final-image">
+                    </div>
+                </div>
+
+                <div class="modal-footer-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('product-modal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 3: Agregar/Editar Publicación de Red Social -->
+    <div id="post-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('post-modal')">&times;</span>
+            <div class="modal-header">
+                <h2 id="post-modal-title">Agregar Publicación de Redes</h2>
+                <p>Pega el enlace de tu publicación de YouTube, TikTok, Instagram o Facebook</p>
+            </div>
+            <form id="post-form" onsubmit="handlePostSubmit(event)">
+                <input type="hidden" id="edit-post-id">
+                
+                <div class="form-group">
+                    <label for="post-url">Enlace (URL) de la Publicación *</label>
+                    <input type="url" id="post-url" required placeholder="Ej: https://www.youtube.com/watch?v=..." oninput="autoDetectPlatform()">
+                    <small class="form-hint">Soportamos enlaces de YouTube (videos y Shorts), TikTok (videos), Instagram (posts/reels) y Facebook (posts/videos).</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="post-platform">Red Social (Se autodetecta al pegar el enlace)</label>
+                    <select id="post-platform" required disabled>
+                        <option value="youtube">YouTube</option>
+                        <option value="tiktok">TikTok</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="facebook">Facebook</option>
+                        <option value="unknown" selected>Desconocida (Por favor introduce un link válido)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="post-title">Título / Descripción corta *</label>
+                    <input type="text" id="post-title" required placeholder="Ej: Corte Degradado en Pirona Cut">
+                </div>
+
+                <!-- Preview Grid Area -->
+                <div class="embed-preview-wrapper hidden" id="embed-preview-wrapper">
+                    <span>Vista Previa del Contenido Integrado:</span>
+                    <div id="embed-preview-container" class="embed-preview-container">
+                        <!-- Preview embedded here -->
+                    </div>
+                </div>
+
+                <div class="modal-footer-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('post-modal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="save-post-btn" disabled>Guardar Publicación</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 4: Editar Configuración de Página -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content modal-content-lg">
+            <span class="close-modal" onclick="closeModal('settings-modal')">&times;</span>
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-gears gold-text"></i> Editar Información de la Página</h2>
+                <p>Personaliza los textos, enlaces y datos de contacto de tu barbería</p>
+            </div>
+            <form id="settings-form" onsubmit="handleSettingsSubmit(event)">
+                
+                <h3 style="color: var(--gold); border-bottom: 1px solid var(--border-color); padding-bottom: 5px; margin-bottom: 15px; font-size: 0.95rem; text-transform: uppercase;">1. Sección Principal (Hero)</h3>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="settings-hero-title">Título Hero *</label>
+                        <input type="text" id="settings-hero-title" required placeholder="Ej: PIRONA.CUT">
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-hero-subtitle">Subtítulo Hero *</label>
+                        <input type="text" id="settings-hero-subtitle" required placeholder="Ej: Estilo & Cuidado Masculino">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="settings-hero-desc">Descripción Hero *</label>
+                    <textarea id="settings-hero-desc" rows="2" required placeholder="Describe tu barbería..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="settings-hero-booking">Enlace de Reservas / Citas (URL)</label>
+                    <input type="url" id="settings-hero-booking" placeholder="https://wa.me/...">
+                    <small class="form-hint">Si lo dejas en blanco, usará el WhatsApp de Ventas por defecto.</small>
+                </div>
+
+                <h3 style="color: var(--gold); border-bottom: 1px solid var(--border-color); padding-bottom: 5px; margin-bottom: 15px; font-size: 0.95rem; text-transform: uppercase; margin-top: 10px;">2. Información de Contacto</h3>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="settings-contact-address">Dirección *</label>
+                        <input type="text" id="settings-contact-address" required placeholder="Dirección del local">
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-contact-phone">Teléfono de Exhibición *</label>
+                        <input type="text" id="settings-contact-phone" required placeholder="Ej: +57 300 000 0000">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="settings-contact-hours">Horarios de Atención *</label>
+                    <textarea id="settings-contact-hours" rows="3" required placeholder="Ej: Lunes a Sábado: 9AM - 8PM&#10;Domingos: 10AM - 4PM"></textarea>
+                </div>
+
+                <h3 style="color: var(--gold); border-bottom: 1px solid var(--border-color); padding-bottom: 5px; margin-bottom: 15px; font-size: 0.95rem; text-transform: uppercase; margin-top: 10px;">3. Redes Sociales (Enlaces)</h3>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="settings-social-ig">Enlace Instagram (URL)</label>
+                        <input type="url" id="settings-social-ig" placeholder="https://instagram.com/tu_cuenta">
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-social-tk">Enlace TikTok (URL)</label>
+                        <input type="url" id="settings-social-tk" placeholder="https://tiktok.com/@tu_cuenta">
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="settings-social-yt">Enlace YouTube (URL)</label>
+                        <input type="url" id="settings-social-yt" placeholder="https://youtube.com/@tu_cuenta">
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-social-fb">Enlace Facebook (URL)</label>
+                        <input type="url" id="settings-social-fb" placeholder="https://facebook.com/tu_cuenta">
+                    </div>
+                </div>
+
+                <h3 style="color: var(--gold); border-bottom: 1px solid var(--border-color); padding-bottom: 5px; margin-bottom: 15px; font-size: 0.95rem; text-transform: uppercase; margin-top: 10px;">4. Sección de Mapa / Ubicación</h3>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="settings-map-label">Nombre del Local *</label>
+                        <input type="text" id="settings-map-label" required placeholder="Ej: PIRONA.CUT">
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-map-desc">Eslogan del Mapa *</label>
+                        <input type="text" id="settings-map-desc" required placeholder="Ej: El templo del corte premium">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="settings-map-link">Enlace de Google Maps (URL) *</label>
+                    <input type="url" id="settings-map-link" required placeholder="https://maps.google.com/...">
+                </div>
+
+                <div class="modal-footer-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('settings-modal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Configuración</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script connection (no subdirectories) -->
+    <script src="app.js"></script>
+</body>
+</html>
